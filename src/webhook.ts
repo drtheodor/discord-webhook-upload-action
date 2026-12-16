@@ -28,7 +28,7 @@ export async function sendDiscordWebhook(
     formData.append('payload_json', JSON.stringify(payload));
 
     if (options.files) {
-        for (const file of options.files) {
+        for (const [index, file] of options.files.entries()) {
             let fileData: Buffer | fs.ReadStream;
 
             if (typeof file.data === 'string') {
@@ -41,7 +41,7 @@ export async function sendDiscordWebhook(
                 fileData = file.data;
             }
 
-            formData.append('file', fileData, file.name);
+            formData.append(`files[${index}]`, fileData, file.name);
         }
     }
 
